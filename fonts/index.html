@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresnel DOSSOU — Développeur FullStack</title>
+<meta name="description" content="Portfolio de Fresnel DOSSOU, développeur fullstack en recherche d'alternance de 2 ans (Master MIAGE), actuellement en stage chez Sogeti Capgemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ================= THEMES ================= */
+  :root{
+    --green:#0B5345;          /* vert CV */
+    --green-2:#11705c;
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141414;
+    --card:#1c1c1c;
+    --card2:#232323;
+    --border:#2b2b2b;
+    --text:#f1f1f1;
+    --muted:#9a9a9a;
+    --accent:#2fbd8f;         /* vert lisible sur fond sombre */
+    --accent-ink:#0c1f1a;
+    --nav-bg:rgba(24,24,24,.85);
+  }
+  html[data-theme="light"]{
+    --bg:#f3f1f0;             /* gris clair du CV */
+    --card:#ffffff;
+    --card2:#f7f6f5;
+    --border:#e4e1e0;
+    --text:#1d2723;
+    --muted:#6a7570;
+    --accent:#0B5345;
+    --accent-ink:#ffffff;
+    --nav-bg:rgba(255,255,255,.85);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Poppins',sans-serif;font-weight:300;
+    font-size:15px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    transition:background .3s,color .3s;
+  }
+  /* --- fond dégradé animé façon eau --- */
+  .bgfx{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 600px at var(--mx,70%) var(--my,20%), var(--glow1) 0%, transparent 60%),
+      radial-gradient(900px 700px at 15% 85%, var(--glow2) 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    transition:background .18s ease-out;
+  }
+  html[data-theme="dark"]{ --bg2:#101815; --glow1:rgba(23,147,111,.14); --glow2:rgba(11,83,69,.20); }
+  html[data-theme="light"]{ --bg2:#e8efec; --glow1:rgba(11,83,69,.10); --glow2:rgba(23,147,111,.12); }
+  @media (prefers-reduced-motion:reduce){ .bgfx{transition:none} }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  b,strong{font-weight:600}
+
+  /* ================= TOP NAV (desktop) ================= */
+  .topnav{
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    z-index:100;display:flex;align-items:center;gap:6px;
+    background:var(--nav-bg);backdrop-filter:blur(14px);
+    border:1px solid var(--border);border-radius:999px;
+    padding:7px 9px;
+  }
+  .topnav a.tab{
+    padding:8px 16px;border-radius:999px;
+    font-size:13.5px;font-weight:500;color:var(--muted);
+    transition:.25s;cursor:pointer;
+  }
+  .topnav a.tab:hover{color:var(--text)}
+  .topnav a.tab.active{color:#fff;background:var(--green)}
+  html[data-theme="light"] .topnav a.tab.active{color:#fff}
+  .topnav .sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+  .iconbtn{
+    width:36px;height:36px;border-radius:999px;border:1px solid var(--border);
+    background:transparent;color:var(--text);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-family:'Poppins',sans-serif;font-weight:600;transition:.25s;
+  }
+  .iconbtn:hover{background:var(--card2)}
+
+  /* ================= LAYOUT ================= */
+  .wrap{
+    max-width:1200px;margin:0 auto;
+    padding:96px 24px 60px;
+    display:grid;grid-template-columns:370px 1fr;gap:24px;
+    align-items:start;
+  }
+  main{display:flex;flex-direction:column;gap:22px;min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:32px;
+    transition:background .3s,border-color .3s;
+  }
+
+  /* ================= PROFILE (design vert CV) ================= */
+  .profile{
+    position:sticky;top:96px;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;text-align:center;
+  }
+  .profile .head{
+    background:linear-gradient(135deg,var(--green) 0%,var(--green-2) 70%,#17936f 100%);
+    padding:16px 18px 0;
+    position:relative;
+  }
+  .profile .head::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:26px;
+    background:var(--card);border-radius:20px 20px 0 0;
+  }
+  .profile .pic{
+    position:relative;z-index:1;
+    border-radius:14px;overflow:hidden;aspect-ratio:4/3.5;
+    border:3px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 26px rgba(0,0,0,.32);
+  }
+  .profile .pic img{width:100%;height:100%;object-fit:cover;object-position:center 14%}
+  .profile .body{padding:10px 20px 18px}
+  .profile h1{font-size:22px;font-weight:700;letter-spacing:-.3px}
+  .profile .role{
+    display:inline-block;margin-top:3px;
+    font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .profile p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:11px}
+  .badge{
+    font-size:11px;font-weight:500;padding:4px 11px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);
+  }
+  .badge.dispo{
+    background:var(--green);border-color:var(--green);color:#fff;
+    display:flex;align-items:center;gap:6px;
+  }
+  .badge.dispo::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:#7CFAB8;
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .socials{display:flex;justify-content:center;gap:9px;margin-top:13px}
+  .socials a{
+    width:38px;height:38px;border-radius:11px;
+    background:var(--card2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .socials a:hover{background:var(--green);border-color:var(--green)}
+  .socials a:hover svg{stroke:#fff}
+  .socials svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:1.8;transition:.25s}
+
+  /* ================= TYPO ================= */
+  .display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.4px}
+  .hero{position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-120px;right:-120px;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(23,147,111,.22), transparent 65%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 26px, rgba(23,147,111,.045) 26px 27px);
+    mask:linear-gradient(120deg, transparent 45%, #000 100%);
+    -webkit-mask:linear-gradient(120deg, transparent 45%, #000 100%);
+  }
+  .hero .ring{
+    position:absolute;border:1px solid rgba(23,147,111,.18);border-radius:50%;
+    pointer-events:none;
+  }
+  .hero .ring.r1{width:230px;height:230px;top:-70px;right:-40px}
+  .hero .ring.r2{width:340px;height:340px;top:-125px;right:-95px}
+  .hero>*{position:relative;z-index:1}
+  .hero-title{font-size:clamp(38px,5.4vw,70px)}
+  .hero-title .hl{color:var(--accent)}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chip{
+    font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);
+  }
+  .chip.green{background:var(--green);border-color:var(--green);color:#fff}
+  .hero p{color:var(--muted);margin-top:18px;max-width:640px}
+  .btn-cv{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:20px;padding:12px 22px;border-radius:999px;
+    background:var(--green);color:#fff;font-weight:600;font-size:14px;
+    transition:.25s;box-shadow:0 6px 18px rgba(11,83,69,.28);
+  }
+  .btn-cv:hover{filter:brightness(1.12);transform:translateY(-2px)}
+  .btn-cv svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2}
+  .cv-note{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:14px;text-align:center;
+  }
+  .cv-note a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .cv-note a:hover{filter:brightness(1.15)}
+
+  h2.sec{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(30px,3.8vw,46px);text-transform:uppercase;line-height:1;
+    margin-bottom:24px;
+  }
+  h2.sec span{color:var(--muted)}
+
+  /* ================= STATS ================= */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px}
+  .stat .n{font-family:'Anton',sans-serif;font-size:42px;line-height:1;color:var(--accent)}
+  .stat .l{color:var(--muted);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;margin-top:8px}
+
+  /* ================= BANDS ================= */
+  .band{border-radius:var(--radius);overflow:hidden;position:relative;padding:18px 0;display:block}
+  .band.one{background:linear-gradient(90deg,var(--green),#17936f)}
+  .band.two{background:linear-gradient(90deg,#d3e97a,#3ec97e);color:#12241d}
+  .band .track{
+    display:flex;gap:44px;white-space:nowrap;width:max-content;
+    font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1px;text-transform:uppercase;
+    color:#fff;animation:scroll 24s linear infinite;
+  }
+  .band.two .track{color:#12241d;animation-direction:reverse}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ================= PROJECTS ================= */
+  .projgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .projcard{
+    background:var(--card2);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;transition:border-color .25s,transform .25s;display:flex;flex-direction:column;
+  }
+  .projcard:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .projcard.nolink{cursor:default}
+  .lock{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--muted);background:var(--card);border:1px solid var(--border);
+    padding:4px 10px;border-radius:999px;
+  }
+  .lock svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+  .lock em{font-style:normal}
+  .projimg{overflow:hidden;aspect-ratio:16/10;background:#0d0d0d}
+  .projimg img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .55s cubic-bezier(.22,.8,.3,1);
+  }
+  .projcard:hover .projimg img{transform:scale(1.1)}
+  .projbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .projbody h3{font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .projbody h3 .arrow{margin-left:auto;color:var(--muted);transition:.25s}
+  .projcard:hover h3 .arrow{color:var(--accent);transform:translate(3px,-3px)}
+  .projbody .sub{color:var(--muted);font-size:13.5px}
+  .projtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+  .projtags span{
+    font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;
+    background:var(--card);border:1px solid var(--border);color:var(--muted);
+  }
+
+  /* ================= EXPERIENCE ================= */
+  .xp .item{
+    padding:22px 6px;border-bottom:1px solid var(--border);
+    display:grid;grid-template-columns:1fr auto;gap:4px 24px;
+    border-radius:12px;transition:.25s;
+  }
+  .xp .item:last-child{border-bottom:none}
+  .xp .item:hover{background:var(--card2);padding-inline:18px}
+  .xp h3{font-size:17px;font-weight:600}
+  .xp .place{color:var(--accent);font-size:13px;font-weight:500;grid-column:1}
+  .xp p{color:var(--muted);font-size:14px;max-width:600px;grid-column:1;margin-top:4px}
+  .xp .date{color:var(--muted);font-size:12.5px;white-space:nowrap;grid-row:1;grid-column:2}
+  .xp .tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .xp .tags span{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+
+  /* ================= FORMATIONS ================= */
+  .edu{display:flex;flex-direction:column;gap:14px}
+  .edu .item{
+    display:flex;gap:16px;background:var(--card2);
+    border:1px solid var(--border);border-radius:14px;padding:18px 20px;
+  }
+  .edu .yr{
+    font-family:'Anton',sans-serif;font-size:15px;color:var(--accent);
+    min-width:96px;line-height:1.3;
+  }
+  .edu h3{font-size:15px;font-weight:600}
+  .edu .sub{color:var(--muted);font-size:13.5px}
+
+  /* ================= TOOLS ================= */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tool{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card2);border:1px solid var(--border);
+    border-radius:14px;padding:14px 16px;transition:.25s;
+  }
+  .tool:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .tool img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .tool h3{font-size:14.5px;font-weight:600}
+  .tool .lvl{display:flex;gap:3px;margin-top:5px}
+  .tool .lvl i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .tool .lvl i.off{background:var(--border)}
+
+  /* ================= LANGUES ================= */
+  .langs{display:flex;flex-wrap:wrap;gap:10px}
+  .langs .l{
+    background:var(--card2);border:1px solid var(--border);border-radius:999px;
+    padding:8px 16px;font-size:13.5px;
+  }
+  .langs .l b{color:var(--accent)}
+
+  /* ================= CONTACT ================= */
+  form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:4px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:12.5px;font-weight:600;color:var(--muted)}
+  input,select,textarea{
+    width:100%;min-width:0;
+    background:var(--card2);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;color:var(--text);font-family:'Poppins',sans-serif;
+    font-size:14px;outline:none;transition:.2s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{min-height:120px;resize:vertical}
+  button.send{
+    grid-column:1/-1;background:var(--green);color:#fff;
+    font-weight:600;font-size:15px;font-family:'Poppins',sans-serif;
+    border:none;border-radius:12px;padding:14px;cursor:pointer;transition:.25s;
+  }
+  button.send:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 8px}
+  footer a{color:var(--accent)}
+
+  /* ================= ERREURS FORMULAIRE ================= */
+  .ferr{display:none;color:#e5534b;font-size:12px;font-weight:500;margin-top:2px}
+  .field.invalid input,.field.invalid textarea{border-color:#e5534b}
+  .field.invalid .ferr{display:block}
+  .fhint{color:var(--muted);font-size:12px;margin-top:2px}
+  .fhint.ok{color:var(--accent)}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden}
+
+  /* ================= TOAST ================= */
+  .toast{
+    position:fixed;z-index:200;
+    top:84px;right:20px;left:auto;
+    max-width:360px;width:calc(100vw - 40px);
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:14px 14px 16px 16px;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);
+    overflow:hidden;
+    opacity:0;transform:translateY(-12px);pointer-events:none;
+    transition:opacity .3s,transform .3s;
+  }
+  .toast.show{opacity:1;transform:none;pointer-events:auto}
+  .toast .tic{
+    width:36px;height:36px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--green);color:#fff;font-size:17px;font-weight:700;
+  }
+  .toast.err .tic{background:#c0392b}
+  .toast .tmsg{font-size:13.5px;font-weight:500;line-height:1.4}
+  .toast .tx{
+    margin-left:auto;flex:0 0 auto;
+    width:28px;height:28px;border-radius:8px;border:none;cursor:pointer;
+    background:var(--card2);color:var(--muted);font-size:16px;line-height:1;
+    transition:.2s;
+  }
+  .toast .tx:hover{color:var(--text)}
+  .toast .tbar{
+    position:absolute;left:0;bottom:0;height:3px;width:100%;
+    background:var(--green);transform-origin:left;
+  }
+  .toast.err .tbar{background:#c0392b}
+  .toast.show .tbar{animation:tbar 5s linear forwards}
+  @keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media(max-width:980px){
+    .toast{
+      top:auto;right:14px;left:14px;
+      bottom:calc(96px + env(safe-area-inset-bottom));
+      max-width:none;width:auto;
+      transform:translateY(12px);
+    }
+    .toast.show{transform:none}
+  }
+
+  /* ================= VIEWS ================= */
+  [data-section]{display:none}
+  [data-section].show{display:block}
+  .stats[data-section].show{display:grid}
+
+  /* ================= REVEAL ================= */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .band .track{animation:none}
+    .badge.dispo::before{animation:none}
+  }
+
+  /* ================= BOTTOM NAV (mobile) ================= */
+  .bottomnav{display:none}
+  @media(max-width:980px){
+    .wrap{
+      grid-template-columns:1fr;padding:86px 16px 112px;
+      display:flex;flex-direction:column;gap:20px;
+      align-items:stretch;   /* annule le align-items:start du desktop */
+    }
+    main{display:contents}
+    .wrap > *, main > *{width:100%;min-width:0}
+    .profile{position:static;max-width:440px;margin:0 auto}
+    .xp .date{white-space:normal}
+    /* Vue filtrée : la section choisie d'abord, puis le profil, puis contact */
+    body[data-view="projets"] #projets{order:-3}
+    body[data-view="experience"] #experience{order:-3}
+    body[data-view="outils"] #outils{order:-3}
+    body[data-view="projets"] .profile,
+    body[data-view="experience"] .profile,
+    body[data-view="outils"] .profile{order:-2}
+    .topnav .tab{display:none}
+    .topnav{gap:8px;padding:7px}
+    .stats{grid-template-columns:1fr 1fr}
+    .projgrid{grid-template-columns:1fr}
+    .tools{grid-template-columns:1fr 1fr}
+    .bottomnav{
+      display:flex;position:fixed;z-index:100;
+      left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
+      border-radius:28px;
+      background:linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      background-color:var(--nav-bg);
+      backdrop-filter:blur(24px) saturate(1.7);
+      -webkit-backdrop-filter:blur(24px) saturate(1.7);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:
+        0 12px 32px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 -1px 0 rgba(0,0,0,.15);
+      padding:7px 8px;
+      justify-content:space-around;
+      overflow:hidden;
+    }
+    html[data-theme="light"] .bottomnav{
+      border-color:rgba(255,255,255,.65);
+      box-shadow:
+        0 12px 30px rgba(20,40,34,.16),
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 0 -1px 0 rgba(0,0,0,.05);
+    }
+    .bottomnav::before{
+      content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+      background:radial-gradient(120px 40px at 20% 0%, rgba(255,255,255,.16), transparent 70%);
+    }
+    .bottomnav a{
+      flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+      font-size:10.5px;font-weight:500;color:var(--muted);
+      padding:8px 2px;border-radius:20px;transition:color .25s;cursor:pointer;
+      position:relative;z-index:1;
+    }
+    .bottomnav a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;transition:.25s}
+    .bottomnav a.active{color:var(--accent)}
+    .bottomnav a.active svg{stroke:var(--accent);transform:translateY(-1px)}
+    .bottomnav a:active{transform:scale(.94)}
+    /* pastille coulissante */
+    .nav-ind{
+      position:absolute;top:7px;bottom:7px;left:0;width:0;
+      border-radius:20px;z-index:0;
+      background:linear-gradient(145deg, rgba(47,189,143,.20), rgba(47,189,143,.07));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+      transition:transform .38s cubic-bezier(.3,.9,.3,1), width .38s cubic-bezier(.3,.9,.3,1);
+      will-change:transform,width;
+    }
+    html[data-theme="light"] .nav-ind{
+      background:linear-gradient(145deg, rgba(11,83,69,.14), rgba(11,83,69,.05));
+    }
+    @media (prefers-reduced-motion:reduce){ .nav-ind{transition:none} }
+  }
+  @media(max-width:560px){
+    .stats{grid-template-columns:1fr}
+    .tools{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    .card{padding:20px}
+    .edu .item{flex-direction:column;gap:6px}
+    .xp .item{display:block;padding:20px 4px}
+    .xp .item:hover{padding-inline:12px}
+    .xp .date{display:block;grid-row:auto;grid-column:auto;margin:3px 0 6px;font-size:12px;color:var(--accent)}
+    .xp h3{font-size:16px;line-height:1.35}
+    .xp p{font-size:13.5px}
+    .hero .chips{gap:8px}
+    .chip{font-size:11.5px;padding:6px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav">
+  <a class="tab active" data-goto="home" data-i18n="nav.home">Accueil</a>
+  <a class="tab" data-goto="projets" data-i18n="nav.projects">Projets</a>
+  <a class="tab" data-goto="experience" data-i18n="nav.exp">Expérience</a>
+  <a class="tab" data-goto="outils" data-i18n="nav.tools">Outils</a>
+  <span class="sep"></span>
+  <button class="iconbtn" id="themeBtn" aria-label="Changer de thème">◐</button>
+  <button class="iconbtn" id="langBtn" aria-label="Changer de langue">EN</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ PROFILE (toujours visible) ============ -->
+  <aside class="profile reveal in">
+    <div class="head"><div class="pic"><img src="images/profil.jpg" alt="Portrait de Fresnel DOSSOU"></div></div>
+    <div class="body">
+      <h1>Fresnel DOSSOU</h1>
+      <span class="role" data-i18n="profile.role">Développeur FullStack</span>
+      <p data-i18n="profile.bio">Développeur fullstack, je transforme les idées en applications web soignées et performantes.</p>
+      <div class="badges">
+        <span class="badge dispo" data-i18n="profile.dispo">Disponible — Alternance</span>
+        <span class="badge" data-i18n="profile.age">24 ans</span>
+        <span class="badge" data-i18n="profile.permis">Permis B</span>
+        <span class="badge">Mulhouse, France</span>
+      </div>
+      <div class="socials">
+        <a href="https://fr.linkedin.com/in/fresnel-dossou-0b206331a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/Fresso0" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+        <a href="mailto:dossoufres@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        <a href="tel:+33758184641" aria-label="Téléphone"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <!-- HERO -->
+    <section class="card hero reveal in" data-section data-views="home">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <h1 class="display hero-title" data-i18n-html="hero.title">Recherche<br>Alternance <span class="hl">2 ans</span><br>Master MIAGE</h1>
+      <div class="chips">
+        <span class="chip green" data-i18n="hero.chip1">Actuellement en stage @ Sogeti Capgemini</span>
+        <span class="chip" data-i18n="hero.chip2">Rentrée septembre 2026</span>
+        <span class="chip" data-i18n="hero.chip3">Mobile dans toute la France</span>
+      </div>
+      <p data-i18n="hero.text">Étudiant en dernière année de Licence Informatique à l'Université de Haute-Alsace, je recherche une alternance de 2 ans pour intégrer un Master MIAGE à la rentrée de septembre prochain. Actuellement en stage développeur fullstack chez Sogeti Capgemini (Belfort), je conçois une plateforme de labellisation d'images et de vidéos en Angular / Spring Boot. Curieux, ambitieux et polyvalent, je souhaite mettre ma rigueur au service de vos projets.</p>
+      <a class="btn-cv" href="doc/cv.pdf" download>
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="hero.cv">Télécharger mon CV</span>
+      </a>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats reveal" data-section data-views="home">
+      <div class="stat"><div class="n">+1</div><div class="l" data-i18n-html="stats.s1">an d'expérience<br>(stages & projets)</div></div>
+      <div class="stat"><div class="n">4</div><div class="l" data-i18n-html="stats.s2">projets<br>significatifs</div></div>
+      <div class="stat"><div class="n">+10</div><div class="l" data-i18n-html="stats.s3">technologies<br>pratiquées</div></div>
+    </div>
+
+    <!-- BANDS -->
+    <a class="band one reveal" data-goto="experience" data-section data-views="home">
+      <div class="track"><span data-i18n="band.one">Développement Web • Fullstack • Agile / Scrum • UI Responsive • </span><span data-i18n="band.one">Développement Web • Fullstack • Agile / Scrum • UI Responsive • </span></div>
+    </a>
+    <a class="band two reveal" data-goto="projets" data-section data-views="home">
+      <div class="track"><span>Angular • Spring Boot • React • PHP • Laravel • C++ / Qt • SQL • Azure DevOps • </span><span>Angular • Spring Boot • React • PHP • Laravel • C++ / Qt • SQL • Azure DevOps • </span></div>
+    </a>
+
+    <!-- PROJETS -->
+    <section class="card reveal" data-section data-views="home projets" id="projets">
+      <h2 class="sec" data-i18n-html="sec.projects">Projets <span>récents</span></h2>
+      <div class="projgrid">
+        <div class="projcard nolink">
+          <div class="projimg"><img src="images/portfolio-9.jpg" alt="Plateforme de labellisation — Lab Sogeti"></div>
+          <div class="projbody">
+            <h3><span data-i18n="p1.title">Lab Sogeti — Labellisation</span><span class="lock" title="Projet interne"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><em data-i18n="p1.lock">Interne</em></span></h3>
+            <div class="sub" data-i18n="p1.sub">Plateforme web de labellisation d'images et vidéos de vols aériens en Méditerranée : annotation experte, quiz d'entraînement, visualisation multimédia interactive.</div>
+            <div class="projtags"><span>Angular</span><span>Spring Boot</span><span>PostgreSQL</span><span>Azure DevOps</span></div>
+          </div>
+        </div>
+        <a class="projcard" href="https://aworans.fresnel.host" target="_blank">
+          <div class="projimg"><img src="images/portfolio-1.jpg" alt="Plateforme d'impression en ligne — GSIC Bénin"></div>
+          <div class="projbody">
+            <h3><span data-i18n="p2.title">Plateforme d'impression en ligne</span><span class="arrow">↗</span></h3>
+            <div class="sub" data-i18n="p2.sub">Application web de commande d'impressions : gestion des commandes, suivi des statuts, paiements et authentification.</div>
+            <div class="projtags"><span>PHP</span><span>Bootstrap</span><span>MySQL</span></div>
+          </div>
+        </a>
+        <a class="projcard" href="https://inawo.pro" target="_blank" rel="noopener">
+          <div class="projimg"><img src="images/portfolio-2.jpg" alt="inawo.pro — solution CRM"></div>
+          <div class="projbody">
+            <h3><span data-i18n="p3.title">inawo.pro — Solution CRM</span><span class="arrow">↗</span></h3>
+            <div class="sub" data-i18n="p3.sub">Plateforme web orientée CRM : gestion clients et prospects, suivi des interactions, authentification et rôles.</div>
+            <div class="projtags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+          </div>
+        </a>
+        <a class="projcard" href="https://github.com/Fresso0/Carnet-de-rendez-vous" target="_blank" >
+          <div class="projimg"><img src="images/portfolio-10.JPG" alt="Logiciel de prise de rendez-vous C++/Qt"></div>
+          <div class="projbody">
+            <h3><span data-i18n="p4.title">Logiciel de prise de rendez-vous</span><span class="arrow">↗</span></h3>
+            <div class="sub" data-i18n="p4.sub">Application desktop de planification (création, modification, suivi) menée en tant que chef de projet : Gantt, spécifications, architecture.</div>
+            <div class="projtags"><span>C++</span><span>Qt</span><span data-i18n="p4.tag">Chef de projet</span></div>
+          </div>
+        </a>
+        <a class="projcard" href="morpion" target="_blank">
+          <div class="projimg"><img src="images/portfolio-3.jpg" alt="Jeu du Morpion"></div>
+          <div class="projbody">
+            <h3><span data-i18n="p5.title">Jeu du Morpion</span><span class="arrow">↗</span></h3>
+            <div class="sub" data-i18n="p5.sub">Morpion (tic-tac-toe) jouable en ligne : logique de jeu, détection de victoire et match nul, interface interactive et rejouable.</div>
+            <div class="projtags"><span>JavaScript</span><span>HTML / CSS</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="card reveal" data-section data-views="home experience" id="experience">
+      <h2 class="sec" data-i18n-html="sec.exp">Expériences <span>professionnelles</span></h2>
+      <div class="xp">
+        <div class="item">
+          <h3 data-i18n="x1.title">Développeur FullStack — Stage</h3>
+          <span class="date" data-i18n="x1.date">Mai 2026 – Aujourd'hui</span>
+          <span class="place">Sogeti Capgemini, Belfort</span>
+          <p data-i18n="x1.desc">Conception d'une plateforme de labellisation d'images et vidéos au sein du Lab Sogeti : développement front-end et back-end, fonctionnalités d'annotation, module de tutoriel utilisateur, gestion des tickets Azure DevOps, base PostgreSQL, méthodologie Scrum (sprint reviews, Product Owner).</p>
+          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>TypeScript</span><span>Java</span><span>PostgreSQL</span><span>Azure DevOps</span><span>Scrum</span></div>
+        </div>
+        <div class="item">
+          <h3 data-i18n="x2.title">Développeur Web — Stage</h3>
+          <span class="date" data-i18n="x2.date">Janvier 2023 – Juillet 2023</span>
+          <span class="place">GSIC Bénin</span>
+          <p data-i18n="x2.desc">Développement d'une plateforme d'impression en ligne : interface responsive, gestion des commandes et des statuts, upload de fichiers, authentification, paiements, modélisation MySQL (MCD/MLD), tests et documentation technique.</p>
+          <div class="tags"><span>PHP</span><span>Bootstrap</span><span>JavaScript</span><span>MySQL</span></div>
+        </div>
+        <div class="item">
+          <h3 data-i18n="x3.title">Développeur Web — Stage académique</h3>
+          <span class="date" data-i18n="x3.date">Mai 2022 – Août 2022</span>
+          <span class="place">Inawo Technologie</span>
+          <p data-i18n="x3.desc">Conception et développement du site inawo.pro, solution web orientée CRM : dashboard, gestion clients et prospects, opérations CRUD, architecture MVC Laravel, authentification et rôles, optimisation des requêtes MySQL.</p>
+          <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+        </div>
+        <div class="item">
+          <h3 data-i18n="x4.title">Chef de projet & Développeur C++/Qt — Projet universitaire</h3>
+          <span class="date" data-i18n="x4.date">Mars 2025 – Juillet 2025</span>
+          <span class="place" data-i18n="x4.place">Université de Haute-Alsace</span>
+          <p data-i18n="x4.desc">Pilotage complet d'un logiciel de prise de rendez-vous : définition du périmètre, planification Gantt, répartition des tâches, développement C++/Qt, interface Qt Designer, données XML, tests fonctionnels.</p>
+          <div class="tags"><span>C++</span><span>Qt</span><span data-i18n="x4.tag">Gestion de projet</span></div>
+        </div>
+      </div>
+
+      <h2 class="sec" style="margin-top:34px" data-i18n-html="sec.edu">Formations<span></span></h2>
+      <div class="edu">
+        <div class="item"><div class="yr" data-i18n="e1.yr">2025 – Aujourd'hui</div><div><h3 data-i18n="e1.title">Licence Informatique</h3><div class="sub" data-i18n="e1.sub">Université de Haute-Alsace (Faculté des Sciences et Techniques), Mulhouse — en cours</div></div></div>
+        <div class="item"><div class="yr">2019 – 2022</div><div><h3 data-i18n="e2.title">Diplôme de Licence en Génie Logiciel</h3><div class="sub" data-i18n="e2.sub">Institut de Formation et de Recherche en Informatique (IFRI), Bénin</div></div></div>
+        <div class="item"><div class="yr">2018 – 2019</div><div><h3 data-i18n="e3.title">Diplôme de Technicien (IMI) — Mention Bien</h3><div class="sub" data-i18n="e3.sub">Lycée Technique et Professionnel de Kpondéhou, Cotonou</div></div></div>
+      </div>
+      <p class="cv-note" data-i18n-html="xp.cvnote">Vous pouvez toujours télécharger mon CV <a href="doc/cv.pdf" download>ici</a></p>
+    </section>
+
+    <!-- OUTILS -->
+    <section class="card reveal" data-section data-views="home outils" id="outils">
+      <h2 class="sec" data-i18n-html="sec.tools">Stack <span>& outils</span></h2>
+      <div class="tools">
+        <div class="tool"><img src="images/php.png" alt="PHP"><div><h3>PHP</h3><div class="lvl"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/html.png" alt="HTML/CSS"><div><h3>HTML / CSS</h3><div class="lvl"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/java.png" alt="Java"><div><h3>Java</h3><div class="lvl"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/angular.png" alt="Angular"><div><h3>Angular</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/js.png" alt="JavaScript"><div><h3>JavaScript</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/springboot.png" alt="Spring Boot"><div><h3>Spring Boot</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/react.png" alt="React"><div><h3>React</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/git.png" alt="Git"><div><h3>Git</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/c++.png" alt="C++"><div><h3>C++</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/sql.png" alt="SQL"><div><h3>SQL</h3><div class="lvl"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/azuredevops.png" alt="Azure DevOps"><div><h3>Azure DevOps</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+        <div class="tool"><img src="images/powerbi.png" alt="Power BI"><div><h3>Power BI</h3><div class="lvl"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div></div>
+      </div>
+
+      <h2 class="sec" style="margin-top:34px" data-i18n-html="sec.langs">Langues<span></span></h2>
+      <div class="langs">
+        <div class="l"><b data-i18n="l1.n">Français</b> — <span data-i18n="l1.v">langue maternelle</span></div>
+        <div class="l"><b>Fon</b> — <span data-i18n="l2.v">langue maternelle</span></div>
+        <div class="l"><b data-i18n="l3.n">Anglais</b> — B1</div>
+      </div>
+    </section>
+
+    <!-- CONTACT (toujours visible) -->
+    <section class="card reveal" data-section data-views="home projets experience outils" id="contact">
+      <h2 class="sec" data-i18n-html="sec.contact">Travaillons <span>ensemble</span></h2>
+      <form id="contactForm" action="contact.php" method="post" novalidate>
+        <div class="field"><label for="name" data-i18n="f.name">Nom</label><input id="name" name="name" type="text" data-i18n-ph="f.namePh" placeholder="Votre nom" required></div>
+        <div class="field" id="fEmail"><label for="email" data-i18n="f.email">Email</label><input id="email" name="email" type="email" placeholder="vous@email.com" required><small class="ferr" data-i18n="f.errEmail">Adresse email complète requise (ex : nom@domaine.fr)</small></div>
+        <div class="field full"><label for="subject" data-i18n="f.subject">Sujet</label>
+          <select id="subject" name="subject">
+            <option data-i18n="f.o1">Proposition d'alternance</option>
+            <option data-i18n="f.o2">Projet / mission</option>
+            <option data-i18n="f.o3">Autre</option>
+          </select>
+        </div>
+        <div class="field full" id="fMsg"><label for="msg">Message</label><textarea id="msg" name="message" data-i18n-ph="f.msgPh" placeholder="Parlez-moi de votre projet…"></textarea><small class="fhint"><span id="wc">0</span>/7 <span data-i18n="f.words">mots minimum</span></small><small class="ferr" data-i18n="f.errWords">Votre message doit contenir au moins 7 mots.</small></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="send" type="submit" data-i18n="f.send">Envoyer</button>
+      </form>
+    </section>
+
+    <footer data-section data-views="home projets experience outils">
+      Fresnel DOSSOU © 2024 &nbsp;|&nbsp; <a href="mailto:dossoufres@gmail.com">dossoufres@gmail.com</a>
+    </footer>
+
+  </main>
+</div>
+
+<!-- ============ BOTTOM NAV (mobile) ============ -->
+<nav class="bottomnav">
+  <span class="nav-ind" id="navInd"></span>
+  <a data-nav="home" data-goto="home" class="active">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    <span data-i18n="nav.home">Accueil</span>
+  </a>
+  <a data-nav="projets" data-goto="projets">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span data-i18n="nav.projects">Projets</span>
+  </a>
+  <a data-nav="experience" data-goto="experience">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    <span data-i18n="nav.exp">Expérience</span>
+  </a>
+  <a data-nav="outils" data-goto="outils">
+    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.9 2.9-2.1-2.1 2.9-2.9z"/></svg>
+    <span data-i18n="nav.tools">Outils</span>
+  </a>
+  <a data-nav="contact">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    <span>Contact</span>
+  </a>
+</nav>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="tic" id="toastIc">✓</div>
+  <div class="tmsg" id="toastMsg"></div>
+  <button class="tx" id="toastX" aria-label="Fermer">×</button>
+  <div class="tbar"></div>
+</div>
+
+<script>
+/* ================= I18N ================= */
+const I18N = {
+  fr: {
+    "nav.home":"Accueil","nav.projects":"Projets","nav.exp":"Expérience","nav.tools":"Outils",
+    "profile.role":"Développeur FullStack",
+    "profile.bio":"Développeur fullstack, je transforme les idées en applications web soignées et performantes.",
+    "profile.dispo":"Disponible — Alternance","profile.age":"24 ans","profile.permis":"Permis B",
+    "hero.title":"Recherche<br>Alternance <span class='hl'>2 ans</span><br>Master MIAGE",
+    "hero.chip1":"Actuellement en stage @ Sogeti Capgemini","hero.chip2":"Rentrée septembre 2026","hero.chip3":"Mobile dans toute la France",
+    "hero.text":"Étudiant en dernière année de Licence Informatique à l'Université de Haute-Alsace, je recherche une alternance de 2 ans pour intégrer un Master MIAGE à la rentrée de septembre prochain. Actuellement en stage développeur fullstack chez Sogeti Capgemini (Belfort), je conçois une plateforme de labellisation d'images et de vidéos en Angular / Spring Boot. Curieux, ambitieux et polyvalent, je souhaite mettre ma rigueur au service de vos projets.",
+    "hero.cv":"Télécharger mon CV",
+    "xp.cvnote":"Vous pouvez toujours télécharger mon CV <a href='doc/cv.pdf' download>ici</a>",
+    "stats.s1":"an d'expérience<br>(stages & projets)","stats.s2":"projets<br>significatifs","stats.s3":"technologies<br>pratiquées",
+    "band.one":"Développement Web • Fullstack • Agile / Scrum • UI Responsive • ",
+    "sec.projects":"Projets <span>récents</span>","sec.exp":"Expériences <span>professionnelles</span>","sec.edu":"Formations<span></span>","sec.tools":"Stack <span>& outils</span>","sec.langs":"Langues<span></span>","sec.contact":"Travaillons <span>ensemble</span>",
+    "p1.title":"Lab Sogeti — Labellisation","p1.lock":"Interne","p1.sub":"Plateforme web de labellisation d'images et vidéos de vols aériens en Méditerranée : annotation experte, quiz d'entraînement, visualisation multimédia interactive.",
+    "p2.title":"Plateforme d'impression en ligne","p2.sub":"Application web de commande d'impressions : gestion des commandes, suivi des statuts, paiements et authentification.",
+    "p3.title":"inawo.pro — Solution CRM","p3.sub":"Plateforme web orientée CRM : gestion clients et prospects, suivi des interactions, authentification et rôles.",
+    "p4.title":"Logiciel de prise de rendez-vous","p4.sub":"Application desktop de planification (création, modification, suivi) menée en tant que chef de projet : Gantt, spécifications, architecture.","p4.tag":"Chef de projet",
+    "p5.title":"Jeu du Morpion","p5.sub":"Morpion (tic-tac-toe) jouable en ligne : logique de jeu, détection de victoire et match nul, interface interactive et rejouable.",
+    "x1.title":"Développeur FullStack — Stage","x1.date":"Mai 2026 – Aujourd'hui",
+    "x1.desc":"Conception d'une plateforme de labellisation d'images et vidéos au sein du Lab Sogeti : développement front-end et back-end, fonctionnalités d'annotation, module de tutoriel utilisateur, gestion des tickets Azure DevOps, base PostgreSQL, méthodologie Scrum (sprint reviews, Product Owner).",
+    "x2.title":"Développeur Web — Stage","x2.date":"Janvier 2023 – Juillet 2023",
+    "x2.desc":"Développement d'une plateforme d'impression en ligne : interface responsive, gestion des commandes et des statuts, upload de fichiers, authentification, paiements, modélisation MySQL (MCD/MLD), tests et documentation technique.",
+    "x3.title":"Développeur Web — Stage académique","x3.date":"Mai 2022 – Août 2022",
+    "x3.desc":"Conception et développement du site inawo.pro, solution web orientée CRM : dashboard, gestion clients et prospects, opérations CRUD, architecture MVC Laravel, authentification et rôles, optimisation des requêtes MySQL.",
+    "x4.title":"Chef de projet & Développeur C++/Qt — Projet universitaire","x4.date":"Mars 2025 – Juillet 2025","x4.place":"Université de Haute-Alsace",
+    "x4.desc":"Pilotage complet d'un logiciel de prise de rendez-vous : définition du périmètre, planification Gantt, répartition des tâches, développement C++/Qt, interface Qt Designer, données XML, tests fonctionnels.","x4.tag":"Gestion de projet",
+    "e1.yr":"2025 – Aujourd'hui","e1.title":"Licence Informatique","e1.sub":"Université de Haute-Alsace (Faculté des Sciences et Techniques), Mulhouse — en cours",
+    "e2.title":"Diplôme de Licence en Génie Logiciel","e2.sub":"Institut de Formation et de Recherche en Informatique (IFRI), Bénin",
+    "e3.title":"Diplôme de Technicien (IMI) — Mention Bien","e3.sub":"Lycée Technique et Professionnel de Kpondéhou, Cotonou",
+    "l1.n":"Français","l1.v":"langue maternelle","l2.v":"langue maternelle","l3.n":"Anglais",
+    "f.name":"Nom","f.namePh":"Votre nom","f.email":"Email","f.subject":"Sujet",
+    "f.o1":"Proposition d'alternance","f.o2":"Projet / mission","f.o3":"Autre",
+    "f.msgPh":"Parlez-moi de votre projet…","f.send":"Envoyer","f.sending":"Envoi…",
+    "f.words":"mots minimum",
+    "f.errEmail":"Adresse email complète requise (ex : nom@domaine.fr)",
+    "f.errWords":"Votre message doit contenir au moins 7 mots.",
+    "toast.ok":"Mail envoyé ! Merci, je vous réponds au plus vite.",
+    "toast.err":"Échec de l'envoi. Réessayez ou écrivez-moi directement à dossoufres@gmail.com.",
+    "toast.invalid":"Veuillez corriger les champs indiqués."
+  },
+  en: {
+    "nav.home":"Home","nav.projects":"Projects","nav.exp":"Experience","nav.tools":"Tools",
+    "profile.role":"FullStack Developer",
+    "profile.bio":"Fullstack developer, I turn ideas into polished, high-performing web applications.",
+    "profile.dispo":"Available — Apprenticeship","profile.age":"24 y/o","profile.permis":"Driving licence",
+    "hero.title":"Seeking a <span class='hl'>2-year</span><br>Apprenticeship<br>MIAGE Master's",
+    "hero.chip1":"Currently interning @ Sogeti Capgemini","hero.chip2":"Starting September 2026","hero.chip3":"Open to relocation across France",
+    "hero.text":"Final-year Computer Science student at the University of Haute-Alsace, I am looking for a 2-year apprenticeship to join a MIAGE Master's programme next September. Currently a fullstack developer intern at Sogeti Capgemini (Belfort), I'm building an image and video labelling platform with Angular / Spring Boot. Curious, ambitious and versatile, I'm ready to bring rigour to your projects.",
+    "hero.cv":"Download my CV",
+    "xp.cvnote":"You can always download my CV <a href='doc/cv.pdf' download>here</a>",
+    "stats.s1":"year of experience<br>(internships & projects)","stats.s2":"significant<br>projects","stats.s3":"technologies<br>used",
+    "band.one":"Web Development • Fullstack • Agile / Scrum • Responsive UI • ",
+    "sec.projects":"Recent <span>projects</span>","sec.exp":"Work <span>experience</span>","sec.edu":"Education<span></span>","sec.tools":"Stack <span>& tools</span>","sec.langs":"Languages<span></span>","sec.contact":"Let's work <span>together</span>",
+    "p1.title":"Sogeti Lab — Labelling platform","p1.lock":"Internal","p1.sub":"Web platform for labelling images and videos of aerial flights over the Mediterranean: expert annotation, training quizzes, interactive multimedia visualisation.",
+    "p2.title":"Online printing platform","p2.sub":"Web app for print orders: order management, status tracking, payments and authentication.",
+    "p3.title":"inawo.pro — CRM solution","p3.sub":"CRM-oriented web platform: client & prospect management, interaction tracking, authentication and roles.",
+    "p4.title":"Appointment scheduling software","p4.sub":"Desktop planning app (create, edit, track) led as project manager: Gantt, specifications, architecture.","p4.tag":"Project lead",
+    "p5.title":"Tic-Tac-Toe game","p5.sub":"Playable online tic-tac-toe: game logic, win and draw detection, interactive and replayable interface.",
+    "x1.title":"FullStack Developer — Internship","x1.date":"May 2026 – Present",
+    "x1.desc":"Building an image & video labelling platform within the Sogeti Lab: front-end and back-end development, annotation features, user tutorial module, Azure DevOps ticket workflow, PostgreSQL database, Scrum methodology (sprint reviews, Product Owner).",
+    "x2.title":"Web Developer — Internship","x2.date":"January 2023 – July 2023",
+    "x2.desc":"Built an online printing platform: responsive UI, order and status management, file uploads, authentication, payments, MySQL modelling, testing and technical documentation.",
+    "x3.title":"Web Developer — Academic internship","x3.date":"May 2022 – August 2022",
+    "x3.desc":"Designed and built inawo.pro, a CRM-oriented web solution: dashboard, client & prospect management, CRUD operations, Laravel MVC architecture, authentication and roles, MySQL query optimisation.",
+    "x4.title":"Project Lead & C++/Qt Developer — University project","x4.date":"March 2025 – July 2025","x4.place":"University of Haute-Alsace",
+    "x4.desc":"End-to-end lead of an appointment scheduling software: scope definition, Gantt planning, task allocation, C++/Qt development, Qt Designer UI, XML data, functional testing.","x4.tag":"Project management",
+    "e1.yr":"2025 – Present","e1.title":"Bachelor's in Computer Science","e1.sub":"University of Haute-Alsace (Faculty of Science and Technology), Mulhouse — ongoing",
+    "e2.title":"Bachelor's degree in Software Engineering","e2.sub":"Institute for Training and Research in Computer Science (IFRI), Benin",
+    "e3.title":"Technician diploma (IT maintenance) — with honours","e3.sub":"Kpondéhou Technical and Vocational High School, Cotonou",
+    "l1.n":"French","l1.v":"native","l2.v":"native","l3.n":"English",
+    "f.name":"Name","f.namePh":"Your name","f.email":"Email","f.subject":"Subject",
+    "f.o1":"Apprenticeship offer","f.o2":"Project / mission","f.o3":"Other",
+    "f.msgPh":"Tell me about your project…","f.send":"Send","f.sending":"Sending…",
+    "f.words":"words minimum",
+    "f.errEmail":"A full email address is required (e.g. name@domain.com)",
+    "f.errWords":"Your message must contain at least 7 words.",
+    "toast.ok":"Email sent! Thank you, I'll get back to you shortly.",
+    "toast.err":"Sending failed. Please retry or email me directly at dossoufres@gmail.com.",
+    "toast.invalid":"Please fix the highlighted fields."
+  }
+};
+
+/* ================= FOND ANIMÉ (eau) ================= */
+const bgfx = document.querySelector('.bgfx');
+let raf = null;
+window.addEventListener('mousemove', e=>{
+  if(raf) return;
+  raf = requestAnimationFrame(()=>{
+    bgfx.style.setProperty('--mx', (e.clientX/window.innerWidth*100)+'%');
+    bgfx.style.setProperty('--my', (e.clientY/window.innerHeight*100)+'%');
+    raf = null;
+  });
+});
+
+/* ================= TAGS COLORÉS PAR TECHNO ================= */
+const TECH_COLORS = {
+  "angular":"#dd0031","spring boot":"#6db33f","springboot":"#6db33f",
+  "typescript":"#3178c6","java":"#f89820","postgresql":"#336791",
+  "azure devops":"#0078d4","scrum":"#009688",
+  "php":"#8892bf","bootstrap":"#7952b3","javascript":"#e2c008","mysql":"#00758f",
+  "laravel":"#ff2d20","c++":"#00599c","qt":"#41cd52","react":"#149eca","sql":"#00758f",
+  "html / css":"#e34c26","html/css":"#e34c26",
+  "chef de projet":"#17936f","gestion de projet":"#17936f",
+  "project lead":"#17936f","project management":"#17936f"
+};
+function hexToRgba(hex, a){
+  const n = parseInt(hex.slice(1),16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+}
+function colorizeTags(){
+  document.querySelectorAll('.projtags span, .xp .tags span').forEach(el=>{
+    const key = el.textContent.trim().toLowerCase();
+    const c = TECH_COLORS[key];
+    if(c){
+      el.style.background = hexToRgba(c,.14);
+      el.style.borderColor = hexToRgba(c,.45);
+      el.style.color = c;
+      el.style.fontWeight = 600;
+    }
+  });
+}
+
+let lang = localStorage.getItem('lang') || 'fr';
+function applyLang(){
+  const d = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(d[k]!==undefined) el.textContent=d[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const k=el.dataset.i18nHtml; if(d[k]!==undefined) el.innerHTML=d[k]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const k=el.dataset.i18nPh; if(d[k]!==undefined) el.placeholder=d[k]; });
+  document.getElementById('langBtn').textContent = lang==='fr' ? 'EN' : 'FR';
+  colorizeTags();
+  if(typeof moveIndicator==='function') requestAnimationFrame(()=>moveIndicator(currentNav,false));
+}
+document.getElementById('langBtn').addEventListener('click',()=>{
+  lang = lang==='fr' ? 'en' : 'fr';
+  localStorage.setItem('lang',lang);
+  applyLang();
+});
+
+/* ================= THEME ================= */
+let theme = localStorage.getItem('theme') || 'dark';
+function applyTheme(){ document.documentElement.dataset.theme = theme; }
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  theme = theme==='dark' ? 'light' : 'dark';
+  localStorage.setItem('theme',theme);
+  applyTheme();
+});
+
+/* ================= VIEWS (tabs) ================= */
+const VIEWS = ['home','projets','experience','outils'];
+const navInd = document.getElementById('navInd');
+const bottomLinks = [...document.querySelectorAll('.bottomnav a[data-nav]')];
+let currentNav = 'home';
+
+function moveIndicator(key, animate=true){
+  const link = bottomLinks.find(a=>a.dataset.nav===key);
+  if(!link || !navInd) return;
+  if(!animate) navInd.style.transition='none';
+  navInd.style.width = link.offsetWidth+'px';
+  navInd.style.transform = `translateX(${link.offsetLeft}px)`;
+  if(!animate){ void navInd.offsetWidth; navInd.style.transition=''; }
+}
+function setBottomActive(key){
+  currentNav = key;
+  bottomLinks.forEach(a=>a.classList.toggle('active', a.dataset.nav===key));
+  moveIndicator(key);
+}
+
+function setView(v){
+  if(!VIEWS.includes(v)) v='home';
+  document.body.dataset.view = v;
+  document.querySelectorAll('[data-section]').forEach(s=>{
+    const views = (s.dataset.views||'').split(' ');
+    s.classList.toggle('show', views.includes(v));
+  });
+  document.querySelectorAll('.topnav [data-goto]').forEach(a=>{
+    a.classList.toggle('active', a.dataset.goto===v);
+  });
+  setBottomActive(v);
+  document.querySelectorAll('[data-section].show.reveal:not(.in)').forEach(el=>el.classList.add('in'));
+  history.replaceState(null,'', v==='home' ? '#' : '#'+v);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.topnav [data-goto], .band[data-goto]').forEach(a=>{
+  a.addEventListener('click',e=>{ e.preventDefault(); setView(a.dataset.goto); });
+});
+bottomLinks.forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const key = a.dataset.nav;
+    if(key==='contact'){
+      setBottomActive('contact');
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    } else {
+      setView(key);
+    }
+  });
+});
+window.addEventListener('resize', ()=>moveIndicator(currentNav,false));
+window.addEventListener('load', ()=>moveIndicator(currentNav,false));
+
+/* Empêche les cartes projet sans lien de naviguer */
+document.querySelectorAll('a.projcard[href="#"]').forEach(a=>{
+  a.addEventListener('click', e=>e.preventDefault());
+  a.style.cursor='default';
+});
+
+/* ================= TOAST ================= */
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+const toastIc = document.getElementById('toastIc');
+let toastTimer = null;
+function showToast(msg, type='ok'){
+  clearTimeout(toastTimer);
+  toast.classList.remove('show','err');
+  void toast.offsetWidth; // reset animation de la barre
+  if(type==='err') toast.classList.add('err');
+  toastIc.textContent = type==='err' ? '!' : '✓';
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, 5000);
+}
+function hideToast(){ toast.classList.remove('show'); clearTimeout(toastTimer); }
+document.getElementById('toastX').addEventListener('click', hideToast);
+
+/* ================= FORMULAIRE CONTACT ================= */
+const form = document.getElementById('contactForm');
+const emailInput = document.getElementById('email');
+const msgInput = document.getElementById('msg');
+const wcEl = document.getElementById('wc');
+const fEmail = document.getElementById('fEmail');
+const fMsg = document.getElementById('fMsg');
+const sendBtn = form.querySelector('.send');
+
+// Email complet exigé : local@domaine.tld (TLD >= 2 lettres)
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+const countWords = s => s.trim().split(/\s+/).filter(Boolean).length;
+
+msgInput.addEventListener('input', ()=>{
+  const n = countWords(msgInput.value);
+  wcEl.textContent = n;
+  wcEl.parentElement.classList.toggle('ok', n>=7);
+  if(n>=7) fMsg.classList.remove('invalid');
+});
+emailInput.addEventListener('input', ()=>{
+  if(EMAIL_RE.test(emailInput.value.trim())) fEmail.classList.remove('invalid');
+});
+
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const d = I18N[lang];
+  let ok = true;
+
+  if(!EMAIL_RE.test(emailInput.value.trim())){ fEmail.classList.add('invalid'); ok=false; }
+  else fEmail.classList.remove('invalid');
+
+  if(countWords(msgInput.value) < 7){ fMsg.classList.add('invalid'); ok=false; }
+  else fMsg.classList.remove('invalid');
+
+  const nameInput = form.elements['name'];
+  if(!nameInput.value.trim()){ nameInput.focus(); ok=false; }
+
+  if(!ok){ showToast(d['toast.invalid'], 'err'); return; }
+
+  sendBtn.disabled = true;
+  const original = sendBtn.textContent;
+  sendBtn.textContent = d['f.sending'];
+  try{
+    const res = await fetch(form.action, { method:'POST', body:new FormData(form) });
+    const json = await res.json();
+    if(json.ok){
+      showToast(d['toast.ok'], 'ok');
+      form.reset();
+      wcEl.textContent = '0';
+      wcEl.parentElement.classList.remove('ok');
+    } else {
+      showToast(d['toast.err'], 'err');
+    }
+  }catch(err){
+    showToast(d['toast.err'], 'err');
+  }finally{
+    sendBtn.disabled = false;
+    sendBtn.textContent = original;
+  }
+});
+
+/* ================= REVEAL ================= */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ================= INIT ================= */
+applyTheme();
+applyLang();
+colorizeTags();
+setView(location.hash.replace('#','') || 'home');
+</script>
+</body>
+</html>

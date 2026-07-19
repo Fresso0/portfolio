@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Morpion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div id="loader" class="loader">
+        <h1 class="title-3d">MORPION</h1>
+    </div>
+    <div id="content" class="hidden">
+        <header>
+            <h1 class="title-3d">MORPION</h1>
+            <p class="subtitle">par Fresnel</p>
+        </header>
+        <div class="setup" id="setup">
+            <div>
+                <label for="player1">Nom du Joueur 1 :</label>
+                <input type="text" id="player1" required>
+            </div>
+            <div>
+                <label for="player2">Nom du Joueur 2 :</label>
+                <input type="text" id="player2" required>
+            </div>
+            <button id="startButton">Commencer le jeu</button>
+        </div>
+        <div id="players" class="hidden">
+            <h2 id="playerNames"></h2>
+        </div>
+        <div class="board hidden" id="board">
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+        </div>
+        <div class="hidden" id="quitButtonContainer">
+            <button id="quitButton">Quitter le jeu</button>
+        </div>
+        <div class="winning-message" id="winningMessage">
+            <div id="winningMessageText"></div>
+            <button id="restartButton">Rejouer</button>
+            <button id="quitButtonWinning">Quitter le jeu</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
